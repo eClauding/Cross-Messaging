@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark light">
+  <title>Source · Cross Messaging</title>
+  <link rel="stylesheet" href="css/source.css">
+</head>
+<body>
+  <header class="source-header">
+    <div class="source-id">
+      <h1 id="source-name">Source</h1>
+      <div class="source-url" id="source-url"></div>
+    </div>
+    <div class="source-actions">
+      <span class="source-location" id="source-location"></span>
+      <button class="btn" id="copy-location" type="button">Copy location</button>
+      <a class="btn" id="open-original" target="_blank" rel="noopener noreferrer">Open original</a>
+    </div>
+  </header>
+  <main class="source-main" id="source-main">
+    <div class="source-status" id="source-status">Loading…</div>
+    <div class="source-code" id="source-code" hidden></div>
+  </main>
+  <div class="source-foot" id="source-meta"></div>
+  <script type="module" src="js/source.js"></script>
+</body>
+</html>

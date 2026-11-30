@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cross Messaging</title>
+  <link rel="stylesheet" href="css/panel.css">
+</head>
+<body data-theme="dark">
+  <div class="app">
+    <header class="topbar">
+      <div class="status" id="status" title="Connection state">
+        <span class="status-dot" id="status-dot"></span>
+        <span id="status-text">Connecting…</span>
+        <span class="demo-badge hidden" id="demo-badge">DEMO</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn" id="pause-btn" title="Pause or resume capture" aria-pressed="false">
+          <span class="btn-glyph" id="pause-glyph">Ⅱ</span><span class="btn-label" id="pause-label">Pause</span>
+        </button>
+        <button class="btn" id="clear-btn" title="Clear captured messages">
+          <span class="btn-glyph">⌫</span><span class="btn-label">Clear</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="container" id="container">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <div class="search-row">
+            <div class="search-wrap">
+              <svg class="search-icon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.49 4.49 0 0 1 9.5 14z"/></svg>
+              <input id="search-input" type="text" placeholder="Search URLs, IDs, and messages…" autocomplete="off" spellcheck="false">
+            </div>
+          </div>
+          <div class="summary-row">
+            <span id="summary">0 messages</span>
+            <span id="paused-hint" class="paused-hint hidden">paused</span>
+          </div>
+        </div>
+
+        <div class="sidebar-body">
+          <div class="message-columns">
+            <button class="column-id" id="sort-id" type="button" title="Newest first — click for oldest first">
+              <span>ID</span>
+              <span id="sort-arrow" class="sort-arrow" aria-hidden="true">↓</span>
+            </button>
+            <span class="column-direction">Direction</span>
+            <span class="column-url">URL</span>
+          </div>
+          <div id="message-list" class="message-list" role="list">
+            <div class="empty-state">
+              <div class="empty-glyph">⇄</div>
+              <div>No messages yet</div>
+              <p>Messages sent from this page will appear here with their full URL.</p>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <div class="resize-handle" id="sidebar-resize" title="Resize sidebar"></div>
+
+      <main class="main-content" id="main-content">
+        <section class="pane message-pane">
+          <div class="pane-header">
+            <div class="pane-title-wrap">
+              <span class="direction-pill" id="message-direction">—</span>
+              <div class="pane-title">
+                <h2 id="message-title">Select a message</h2>
+                <span class="pane-subtitle" id="message-subtitle">Click a message on the left to inspect it</span>
+              </div>
+            </div>
+            <div class="header-actions">
+              <button class="btn" id="replay-btn" disabled title="Send this message again">
+                <span class="btn-glyph">↻</span><span class="btn-label">Resend</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="meta-strip hidden" id="meta-strip"></div>
+
+          <div class="editor-toolbar">
+            <span class="editor-label">Message</span>
+            <div class="editor-actions">
+              <select id="payload-mode" class="hidden" title="How the editor text is interpreted">
+                <option value="auto">Auto</option>
+                <option value="json">JSON</option>
+                <option value="string">Text</option>
+                <option value="number">Number</option>
+                <option value="boolean">Boolean</option>
+                <option value="null">Null</option>
+                <option value="undefined">Undefined</option>
+                <option value="binary">Binary (base64)</option>
+                <option value="original">Original</option>
+              </select>
+              <button class="text-btn" id="copy-editor-btn" title="Copy the message">Copy</button>
+            </div>
+          </div>
+
+          <div class="editor-body">
+            <textarea id="payload-editor" spellcheck="false" disabled placeholder="Select a message to see its contents here."></textarea>
+            <pre id="raw-view" class="code-view hidden" tabindex="0"></pre>
+            <div id="descriptor-view" class="descriptor-view hidden"></div>
+          </div>
+          <div class="editor-footer">
+            <span id="editor-status">Select a message to inspect it</span>
+            <span id="editor-size"></span>
+          </div>
+
+          <div class="stack-block">
+            <div class="stack-head">
+              <span class="stack-title">Stack trace</span>
+              <span class="stack-hint" id="stack-hint"></span>
+            </div>
+            <div id="stack-view" class="stack-view">Select a message to see its stack trace.</div>
+          </div>
+        </section>
+
+        <div class="hidden" aria-hidden="true">
+          <button id="star-btn" disabled></button>
+          <button id="open-frame-btn" disabled></button>
+          <button id="copy-context-btn"></button>
+          <div id="context-view"></div>
+          <div id="pair-view"></div>
+          <div id="timeline-view"></div>
+        </div>
+      </main>
+    </div>
+
+    <div class="toast-container" id="toast-container" aria-live="polite"></div>
+    <div id="modal-root"></div>
+    </div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

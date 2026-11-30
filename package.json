@@ -1,0 +1,14 @@
+{
+  "name": "cross-messaging",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cross Messaging - a DevTools extension for capturing cross-document messaging.",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "package": "node scripts/package.cjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
